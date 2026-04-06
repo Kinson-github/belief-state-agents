@@ -1,0 +1,8 @@
+openai>=1.0
+anthropic>=0.20
+pyyaml>=6.0
+matplotlib>=3.7
+numpy>=1.24
+# Environment dependencies (install as needed)
+# alfworld[full]
+# scienceworld

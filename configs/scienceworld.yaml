@@ -1,0 +1,38 @@
+# ScienceWorld experiment configuration (longer horizon)
+
+environment:
+  name: scienceworld
+  task_name: boil             # task variations: boil, melt, freeze, grow-plant, etc.
+  variation_idx: 0
+  max_steps: 100
+
+llm:
+  provider: openai
+  model: gpt-4o
+  temperature: 0.0
+  max_output_tokens: 512
+
+agents:
+  react:
+    history_window: 10
+
+  react_memory:
+    history_window: 6
+    memory_query_top_k: 8
+    memory_max_entries: 80
+    memory_max_tokens: 3000
+
+  two_agent:
+    replan_interval: 2        # replan every 2 steps (longer horizon = less frequent ok)
+    obs_window: 15
+
+evaluation:
+  use_judge_llm: true
+  judge_model: gpt-4o-mini
+  n_episodes: 30
+  seed: 42
+
+budget:
+  max_input_tokens_per_step: 4000
+  max_output_tokens_per_step: 1024
+  fairness_threshold: 1.2

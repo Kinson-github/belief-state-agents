@@ -1,0 +1,40 @@
+# ALFWorld experiment configuration
+
+environment:
+  name: alfworld
+  data_path: ""  # set to your alfworld data directory
+  max_steps: 50
+
+llm:
+  provider: anthropic
+  model: claude-sonnet-4-20250514
+  temperature: 0.0
+  max_output_tokens: 512
+
+# Agent-specific configs
+agents:
+  react:
+    history_window: 10
+
+  react_memory:
+    history_window: 6
+    memory_query_top_k: 5
+    memory_max_entries: 50
+    memory_max_tokens: 2000   # match with two_agent belief size
+
+  two_agent:
+    replan_interval: 1        # replan every step (ablation: try 2, 3, 5)
+    obs_window: 10
+
+# Evaluation
+evaluation:
+  use_judge_llm: true         # use LLM for belief probes (more accurate but costly)
+  judge_model: claude-sonnet-4-20250514
+  n_episodes: 50              # episodes per agent
+  seed: 42
+
+# Budget matching
+budget:
+  max_input_tokens_per_step: 4000
+  max_output_tokens_per_step: 1024
+  fairness_threshold: 1.2     # max allowed ratio between agents

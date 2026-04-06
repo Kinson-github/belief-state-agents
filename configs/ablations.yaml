@@ -1,0 +1,38 @@
+# Ablation configurations
+# Each ablation overrides specific fields from the base config.
+
+ablations:
+  # --- Replan interval for Architecture C ---
+  replan_interval:
+    description: "How often Observer-Planner updates belief"
+    variable: agents.two_agent.replan_interval
+    values: [1, 2, 3, 5]
+    base_config: configs/alfworld.yaml
+
+  # --- Memory capacity for Architecture B ---
+  memory_capacity:
+    description: "External memory token budget"
+    variable: agents.react_memory.memory_max_tokens
+    values: [500, 1000, 2000, 4000]
+    base_config: configs/alfworld.yaml
+
+  # --- History window (controls implicit memory) ---
+  history_window:
+    description: "Sliding window size for ReAct baselines"
+    variable: agents.react.history_window
+    values: [3, 5, 10, 20]
+    base_config: configs/alfworld.yaml
+
+  # --- Horizon length (using ScienceWorld max_steps) ---
+  horizon_length:
+    description: "Task horizon to test scaling"
+    variable: environment.max_steps
+    values: [25, 50, 100, 150]
+    base_config: configs/scienceworld.yaml
+
+  # --- Model capability ---
+  model_capability:
+    description: "Test with different model sizes"
+    variable: llm.model
+    values: ["gpt-4o-mini", "gpt-4o", "gpt-4-turbo"]
+    base_config: configs/alfworld.yaml
